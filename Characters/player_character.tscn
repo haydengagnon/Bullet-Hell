@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://da6a25b3aqwfl"]
+
+[ext_resource type="Script" uid="uid://df6pbtcumjmdn" path="res://Characters/player_character.gd" id="1_efxb4"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_q03jh"]
+radius = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_efxb4"]
+bg_color = Color(1, 1, 1, 0.8039216)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.8901961, 0.19215687, 0.1764706, 0.8039216)
+border_blend = true
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+corner_detail = 20
+
+[node name="PlayerCharacter" type="CharacterBody2D" unique_id=1239917375]
+script = ExtResource("1_efxb4")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=692322358]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1516190051]
+shape = SubResource("CircleShape2D_q03jh")
+
+[node name="Panel" type="Panel" parent="." unique_id=1702573612]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -8.001953
+offset_top = -8.001953
+offset_right = 8.001953
+offset_bottom = 8.001953
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_efxb4")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
