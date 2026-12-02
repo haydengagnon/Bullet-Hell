@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dsigu5akytx2q"]
+
+[ext_resource type="Script" uid="uid://bei3chc6it4k2" path="res://game.gd" id="1_80nbo"]
+[ext_resource type="PackedScene" uid="uid://50t3f516ii5k" path="res://UI/main_menu.tscn" id="2_e2o6t"]
+
+[node name="Game" type="Node2D" unique_id=1912743193]
+script = ExtResource("1_80nbo")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1610797477]
+color = Color(0, 0, 0, 0.8745098)
+polygon = PackedVector2Array(0, 648, 0, 0, 1152, 0, 1152, 648)
+
+[node name="MainMenu" parent="." unique_id=157514171 instance=ExtResource("2_e2o6t")]
