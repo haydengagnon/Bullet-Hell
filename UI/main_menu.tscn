@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://50t3f516ii5k"]
 
-[ext_resource type="Theme" uid="uid://dq834wa4c74nk" path="res://Resources/new_theme.tres" id="1_p8ccj"]
+[ext_resource type="Theme" uid="uid://dq834wa4c74nk" path="res://Themes/new_theme.tres" id="1_p8ccj"]
 [ext_resource type="Script" uid="uid://ducaal4gongkd" path="res://UI/main_menu.gd" id="1_tk8dj"]
 
 [node name="MainMenu" type="CanvasLayer" unique_id=1617025989]
