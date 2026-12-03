@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://vqluapo5xc5k"]
+
+[ext_resource type="Script" uid="uid://0ne0wjyudvf" path="res://Characters/basic_square.gd" id="1_nmddc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nmddc"]
+size = Vector2(32, 32)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l1b3l"]
+bg_color = Color(0.94036186, 5.3425133e-06, 3.85046e-07, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.3204496, 3.0683353e-07, 1.2032687e-07, 1)
+border_blend = true
+
+[node name="BasicSquare" type="CharacterBody2D" unique_id=1773455523]
+script = ExtResource("1_nmddc")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1185487268]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1492392575]
+shape = SubResource("RectangleShape2D_nmddc")
+
+[node name="Panel" type="Panel" parent="." unique_id=1932487178]
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_l1b3l")
