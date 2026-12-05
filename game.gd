@@ -1,7 +1,39 @@
 extends Node2D
 
+@export var basic_square_scene: PackedScene
+
 func _init() -> void:
 	pass
 
 func _ready() -> void:
 	pass
+
+func spawn_basic_square() -> void:
+	var basic_square_instance = preload("res://Characters/basic_square.tscn")
+	var basic_square = basic_square_instance.instantiate()
+	add_child(basic_square)
+
+
+func _on_basic_square_timer_timeout() -> void:
+	var mob = basic_square_scene.instantiate()
+	var mob_spawn_location = $MobPath/MobSpawnLocation
+	mob_spawn_location.progress_ratio = randf()
+	
+	mob.position = mob_spawn_location.position
+	if mob_spawn_location.position.x <= 1:
+		mob.velocity = Vector2(mob.speed + randf_range(-10, 10), 0)
+	elif mob_spawn_location.position.x >= get_viewport().get_visible_rect().size.x - 1:
+		mob.velocity = Vector2(-mob.speed + randf_range(-10, 10), 0)
+	elif mob_spawn_location.position.y <= 1:
+		mob.velocity = Vector2(0, mob.speed + randf_range(-10, 10))
+	elif mob_spawn_location.position.y >= get_viewport().get_visible_rect().size.y - 1:
+		mob.velocity = Vector2(0, -mob.speed + randf_range(-10, 10))
+	add_child(mob)
+
+
+func _on_start_timer_timeout() -> void:
+	$BasicSquareTimer.start()
+
+
+func _on_main_menu_start_game() -> void:
+	$StartTimer.start()

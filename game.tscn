@@ -2,12 +2,34 @@
 
 [ext_resource type="Script" uid="uid://bei3chc6it4k2" path="res://game.gd" id="1_80nbo"]
 [ext_resource type="PackedScene" uid="uid://50t3f516ii5k" path="res://UI/main_menu.tscn" id="2_e2o6t"]
+[ext_resource type="PackedScene" uid="uid://vqluapo5xc5k" path="res://Characters/basic_square.tscn" id="2_feb5d"]
+
+[sub_resource type="Curve2D" id="Curve2D_e2o6t"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1152, 0, 0, 0, 0, 0, 1152, 648, 0, 0, 0, 0, 0, 648, 0, 0, 0, 0, 0, 0)
+}
+point_count = 5
 
 [node name="Game" type="Node2D" unique_id=1912743193]
 script = ExtResource("1_80nbo")
+basic_square_scene = ExtResource("2_feb5d")
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=1610797477]
 color = Color(0, 0, 0, 0.8745098)
 polygon = PackedVector2Array(0, 648, 0, 0, 1152, 0, 1152, 648)
 
 [node name="MainMenu" parent="." unique_id=157514171 instance=ExtResource("2_e2o6t")]
+
+[node name="MobPath" type="Path2D" parent="." unique_id=889192980]
+curve = SubResource("Curve2D_e2o6t")
+
+[node name="MobSpawnLocation" type="PathFollow2D" parent="MobPath" unique_id=1466878789]
+rotates = false
+
+[node name="BasicSquareTimer" type="Timer" parent="." unique_id=1135097542]
+
+[node name="StartTimer" type="Timer" parent="." unique_id=1248093565]
+
+[connection signal="start_game" from="MainMenu" to="." method="_on_main_menu_start_game"]
+[connection signal="timeout" from="BasicSquareTimer" to="." method="_on_basic_square_timer_timeout"]
+[connection signal="timeout" from="StartTimer" to="." method="_on_start_timer_timeout"]

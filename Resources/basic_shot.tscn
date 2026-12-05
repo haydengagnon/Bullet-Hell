@@ -2,25 +2,24 @@
 
 [ext_resource type="Script" uid="uid://b0kp40bl84t78" path="res://Resources/basic_shot.gd" id="1_k0ule"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_k0ule"]
-radius = 8.0
-height = 32.0
+[sub_resource type="CircleShape2D" id="CircleShape2D_k0ule"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_swha4"]
 bg_color = Color(1, 1, 1, 1)
 border_width_left = 2
-border_width_top = 3
+border_width_top = 2
 border_width_right = 2
-border_width_bottom = 1
+border_width_bottom = 2
 border_color = Color(0.89059, 0.89059, 0.8905901, 1)
 border_blend = true
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 corner_detail = 6
 
 [node name="BasicShot" type="CharacterBody2D" unique_id=1947291812]
+scale = Vector2(0.7, 0.7)
 script = ExtResource("1_k0ule")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=2140727855]
@@ -28,11 +27,11 @@ script = ExtResource("1_k0ule")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=949565899]
 rotation = 1.5707964
 scale = Vector2(0.5, 0.5)
-shape = SubResource("CapsuleShape2D_k0ule")
+shape = SubResource("CircleShape2D_k0ule")
 
 [node name="Panel" type="Panel" parent="Area2D/CollisionShape2D" unique_id=860986329]
-offset_left = -8.0
-offset_top = -16.0
-offset_right = 8.0
-offset_bottom = 16.0
+offset_left = -10.0
+offset_top = -9.999999
+offset_right = 10.0
+offset_bottom = 10.000001
 theme_override_styles/panel = SubResource("StyleBoxFlat_swha4")
