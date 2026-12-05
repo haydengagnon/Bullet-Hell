@@ -6,12 +6,12 @@
 size = Vector2(32, 32)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l1b3l"]
-bg_color = Color(0.94036186, 5.3425133e-06, 3.85046e-07, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.3204496, 3.0683353e-07, 1.2032687e-07, 1)
+bg_color = Color(0.9411765, 0, 0, 0)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.71269226, 1.2513996e-06, 4.813075e-07, 1)
 border_blend = true
 
 [node name="BasicSquare" type="CharacterBody2D" unique_id=1773455523]
@@ -22,9 +22,11 @@ script = ExtResource("1_nmddc")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1492392575]
 shape = SubResource("RectangleShape2D_nmddc")
 
-[node name="Panel" type="Panel" parent="." unique_id=1932487178]
+[node name="Panel" type="Panel" parent="Area2D/CollisionShape2D" unique_id=1932487178]
 offset_left = -16.0
 offset_top = -16.0
 offset_right = 16.0
 offset_bottom = 16.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_l1b3l")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

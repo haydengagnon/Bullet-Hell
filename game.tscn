@@ -24,10 +24,12 @@ polygon = PackedVector2Array(0, 648, 0, 0, 1152, 0, 1152, 648)
 curve = SubResource("Curve2D_e2o6t")
 
 [node name="MobSpawnLocation" type="PathFollow2D" parent="MobPath" unique_id=1466878789]
+rotates = false
 
 [node name="BasicSquareTimer" type="Timer" parent="." unique_id=1135097542]
 
 [node name="StartTimer" type="Timer" parent="." unique_id=1248093565]
 
+[connection signal="start_game" from="MainMenu" to="." method="_on_main_menu_start_game"]
 [connection signal="timeout" from="BasicSquareTimer" to="." method="_on_basic_square_timer_timeout"]
 [connection signal="timeout" from="StartTimer" to="." method="_on_start_timer_timeout"]

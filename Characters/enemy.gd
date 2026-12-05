@@ -9,3 +9,6 @@ func take_damage(damage) -> void:
 	health -= damage
 	if health <= 0:
 		self.queue_free()
+
+func enemy() -> void:
+	pass

@@ -20,13 +20,20 @@ func _on_basic_square_timer_timeout() -> void:
 	mob_spawn_location.progress_ratio = randf()
 	
 	mob.position = mob_spawn_location.position
-	var direction = mob_spawn_location.rotation + PI / 2
-	direction += randf_range(-PI / 4, PI / 4)
-	mob.rotation = direction
-	var velocity = Vector2(randf_range(150.0, 250.0), 0.0)
-	mob.linear_velocity = velocity.rotated(direction)
+	if mob_spawn_location.position.x <= 1:
+		mob.velocity = Vector2(mob.speed + randf_range(-10, 10), 0)
+	elif mob_spawn_location.position.x >= get_viewport().get_visible_rect().size.x - 1:
+		mob.velocity = Vector2(-mob.speed + randf_range(-10, 10), 0)
+	elif mob_spawn_location.position.y <= 1:
+		mob.velocity = Vector2(0, mob.speed + randf_range(-10, 10))
+	elif mob_spawn_location.position.y >= get_viewport().get_visible_rect().size.y - 1:
+		mob.velocity = Vector2(0, -mob.speed + randf_range(-10, 10))
 	add_child(mob)
 
 
 func _on_start_timer_timeout() -> void:
 	$BasicSquareTimer.start()
+
+
+func _on_main_menu_start_game() -> void:
+	$StartTimer.start()
