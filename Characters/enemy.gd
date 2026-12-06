@@ -3,19 +3,22 @@ extends CharacterBody2D
 
 @onready var health
 @onready var speed
-@onready var reward
+@onready var reward_currency
 @onready var damage
+
+signal health_depleted
 
 func _ready() -> void:
 	pass
 	
 func enemy_dead() -> void:
-	if health <= 0:
-		self.queue_free()
+	GameData.currency += reward_currency
+	self.queue_free()
 		
 func take_damage(damage) -> void:
 	health -= damage
-	enemy_dead()
+	if health <= 0:
+		health_depleted.emit()
 
 func enemy() -> void:
 	pass

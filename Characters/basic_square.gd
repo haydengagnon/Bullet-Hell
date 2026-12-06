@@ -3,7 +3,7 @@ extends Enemy
 func _init() -> void:
 	health = 1
 	speed = 100
-	reward = 1
+	reward_currency = 1
 	damage = 1
 	
 func _ready() -> void:
@@ -15,4 +15,9 @@ func _physics_process(delta: float) -> void:
 func _on_area_2d_area_entered(area: Area2D) -> void:
 	var parent = area.get_parent()
 	if parent.is_in_group("bullets"):
-		parent.reduce_piercing()
+		take_damage(parent.damage)
+
+
+func _on_health_depleted() -> void:
+	GameData.basic_square_deaths += 1
+	enemy_dead()
