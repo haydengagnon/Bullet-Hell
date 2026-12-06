@@ -40,7 +40,7 @@ corner_radius_bottom_right = 2
 corner_radius_bottom_left = 2
 
 [resource]
-Button/font_sizes/font_size = 32
+Button/font_sizes/font_size = 64
 Button/styles/hover = SubResource("StyleBoxFlat_w3c3q")
 Button/styles/normal = SubResource("StyleBoxFlat_e6kqw")
 Button/styles/pressed = SubResource("StyleBoxFlat_0odm5")

@@ -1,21 +1,17 @@
 class_name PlayerCharacter
 extends CharacterBody2D
 
+@export var health: int = 1
 @export var speed: int = 100
 var basic_shot_instance = preload("res://Resources/basic_shot.tscn")
 var basic_shot_on_cd: bool = false
 var shooting: bool = false
 
-func _on_area_2d_area_entered(area: Area2D) -> void:
-	pass # Replace with function body.
-
-# Get user input for player character movement
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("shoot"):
 		shooting = true
 	if event.is_action_released("shoot"):
 		shooting = false
-	
 
 func get_movement_input() -> void:
 	var input_direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
@@ -32,5 +28,19 @@ func _physics_process(delta: float) -> void:
 			shot.position = position
 			add_sibling(shot)
 
+func take_damage(damage):
+	health -= damage
+	if health <= 0:
+		death()
+
+func death():
+	self.queue_free()
+
 func _on_basic_shot_cooldown_timeout() -> void:
 	basic_shot_on_cd = false
+
+
+func _on_area_2d_area_entered(area: Area2D) -> void:
+	var parent = area.get_parent()
+	if parent.is_in_group("enemies"):
+		take_damage(parent.damage)

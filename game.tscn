@@ -6,7 +6,7 @@
 
 [sub_resource type="Curve2D" id="Curve2D_e2o6t"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1152, 0, 0, 0, 0, 0, 1152, 648, 0, 0, 0, 0, 0, 648, 0, 0, 0, 0, 0, 0)
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1920, 0, 0, 0, 0, 0, 1920, 1080, 0, 0, 0, 0, 0, 1080, 0, 0, 0, 0, 0, 0)
 }
 point_count = 5
 
@@ -16,7 +16,7 @@ basic_square_scene = ExtResource("2_feb5d")
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=1610797477]
 color = Color(0, 0, 0, 0.8745098)
-polygon = PackedVector2Array(0, 648, 0, 0, 1152, 0, 1152, 648)
+polygon = PackedVector2Array(0, 1080, 0, 0, 1920, 0, 1920, 1080)
 
 [node name="MainMenu" parent="." unique_id=157514171 instance=ExtResource("2_e2o6t")]
 
