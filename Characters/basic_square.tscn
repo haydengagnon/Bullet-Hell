@@ -14,7 +14,7 @@ border_width_bottom = 6
 border_color = Color(0.71269226, 1.2513996e-06, 4.813075e-07, 1)
 border_blend = true
 
-[node name="BasicSquare" type="CharacterBody2D" unique_id=1773455523]
+[node name="BasicSquare" type="CharacterBody2D" unique_id=1773455523 groups=["enemies"]]
 script = ExtResource("1_nmddc")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1185487268]
@@ -28,5 +28,9 @@ offset_top = -16.0
 offset_right = 16.0
 offset_bottom = 16.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_l1b3l")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1070837997]
+shape = SubResource("RectangleShape2D_nmddc")
+disabled = true
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

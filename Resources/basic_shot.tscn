@@ -18,14 +18,14 @@ corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 corner_detail = 6
 
-[node name="BasicShot" type="CharacterBody2D" unique_id=1947291812]
-scale = Vector2(0.7, 0.7)
+[sub_resource type="CircleShape2D" id="CircleShape2D_swha4"]
+
+[node name="BasicShot" type="CharacterBody2D" unique_id=1947291812 groups=["bullets"]]
 script = ExtResource("1_k0ule")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=2140727855]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=949565899]
-rotation = 1.5707964
 scale = Vector2(0.5, 0.5)
 shape = SubResource("CircleShape2D_k0ule")
 
@@ -35,3 +35,10 @@ offset_top = -9.999999
 offset_right = 10.0
 offset_bottom = 10.000001
 theme_override_styles/panel = SubResource("StyleBoxFlat_swha4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1152197605]
+scale = Vector2(0.5, 0.5)
+shape = SubResource("CircleShape2D_swha4")
+disabled = true
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

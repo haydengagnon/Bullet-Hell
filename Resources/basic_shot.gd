@@ -5,7 +5,7 @@ func _init() -> void:
 	target = position
 	on_cooldown = false
 	damage = 1
-	piercing = 0
+	piercing = 1
 
 func _ready() -> void:
 	target = get_global_mouse_position()
@@ -15,5 +15,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	move_and_slide()
 
-func bullet() -> void:
-	pass
+func _on_area_2d_area_entered(area: Area2D) -> void:
+	var parent = area.get_parent()
+	if parent.is_in_group("enemies"):
+		parent.take_damage(damage)
