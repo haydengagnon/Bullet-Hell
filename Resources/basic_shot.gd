@@ -18,4 +18,4 @@ func _physics_process(delta: float) -> void:
 func _on_area_2d_area_entered(area: Area2D) -> void:
 	var parent = area.get_parent()
 	if parent.is_in_group("enemies"):
-		parent.take_damage(damage)
+		reduce_piercing()

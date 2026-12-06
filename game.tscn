@@ -29,7 +29,14 @@ rotates = false
 [node name="BasicSquareTimer" type="Timer" parent="." unique_id=1135097542]
 
 [node name="StartTimer" type="Timer" parent="." unique_id=1248093565]
+one_shot = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1176223711]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=1475864196]
+polygon = PackedVector2Array(-128, -128, 8, -128, 8, -64, -64, -64, -64, 1152, 1984, 1152, 1984, -64, 8, -64, 8, -128, 2048, -128, 2048, 1216, -128, 1216)
 
 [connection signal="start_game" from="MainMenu" to="." method="_on_main_menu_start_game"]
 [connection signal="timeout" from="BasicSquareTimer" to="." method="_on_basic_square_timer_timeout"]
 [connection signal="timeout" from="StartTimer" to="." method="_on_start_timer_timeout"]
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
