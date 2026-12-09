@@ -11,7 +11,7 @@ border_width_left = 6
 border_width_top = 6
 border_width_right = 6
 border_width_bottom = 6
-border_color = Color(0.71269226, 1.2513996e-06, 4.813075e-07, 1)
+border_color = Color(0.7137255, 0, 0, 1)
 border_blend = true
 
 [node name="BasicSquare" type="CharacterBody2D" unique_id=1773455523 groups=["enemies"]]

@@ -1,0 +1,43 @@
+[gd_resource type="Theme" format=3 uid="uid://cti848yek635k"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ec5hj"]
+bg_color = Color(0.66656864, 0.6665687, 0.66656864, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1we7m"]
+bg_color = Color(0.27387288, 0.2738727, 0.27387273, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_srdeu"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o8yhx"]
+bg_color = Color(0.17283279, 0.17283264, 0.17283267, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+border_blend = true
+
+[resource]
+Button/styles/disabled = SubResource("StyleBoxFlat_ec5hj")
+Button/styles/hover = SubResource("StyleBoxFlat_1we7m")
+Button/styles/normal = SubResource("StyleBoxFlat_srdeu")
+Button/styles/pressed = SubResource("StyleBoxFlat_o8yhx")

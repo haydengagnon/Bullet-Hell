@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://omw1nt6he0t"]
+
+[ext_resource type="Theme" uid="uid://cti848yek635k" path="res://Themes/upgrade_tree.tres" id="1_0mdr1"]
+[ext_resource type="Script" uid="uid://0rult6sqsflq" path="res://UI/upgrade_tree_ui.gd" id="1_ki0kh"]
+[ext_resource type="Texture2D" uid="uid://dhnw87xlwknsx" path="res://Sprites/upgrades.png" id="1_nynrc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nynrc"]
+atlas = ExtResource("1_nynrc")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0mdr1"]
+texture = SubResource("AtlasTexture_nynrc")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ki0kh"]
+atlas = ExtResource("1_nynrc")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_eos8v"]
+texture = SubResource("AtlasTexture_ki0kh")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eos8v"]
+atlas = ExtResource("1_nynrc")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_615wv"]
+texture = SubResource("AtlasTexture_eos8v")
+
+[node name="UpgradeTreeUI" type="CanvasLayer" unique_id=2126610613]
+script = ExtResource("1_ki0kh")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1325040953]
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[node name="GridContainer" type="GridContainer" parent="CenterContainer" unique_id=1966373689]
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 2
+
+[node name="ShotSpeedOne" type="Button" parent="CenterContainer/GridContainer" unique_id=276254098]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+theme = ExtResource("1_0mdr1")
+
+[node name="Panel" type="Panel" parent="CenterContainer/GridContainer/ShotSpeedOne" unique_id=724016412]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_0mdr1")
+
+[node name="BasicSquareSpawnOne" type="Button" parent="CenterContainer/GridContainer" unique_id=1108803103]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+theme = ExtResource("1_0mdr1")
+
+[node name="Panel" type="Panel" parent="CenterContainer/GridContainer/BasicSquareSpawnOne" unique_id=1038224153]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_eos8v")
+
+[node name="ShotDamageOne" type="Button" parent="CenterContainer/GridContainer" unique_id=1405579628]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+theme = ExtResource("1_0mdr1")
+
+[node name="Panel" type="Panel" parent="CenterContainer/GridContainer/ShotDamageOne" unique_id=694555515]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_615wv")
+
+[connection signal="button_down" from="CenterContainer/GridContainer/ShotSpeedOne" to="." method="_on_shot_speed_one_button_down"]
