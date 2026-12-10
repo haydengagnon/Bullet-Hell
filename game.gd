@@ -1,18 +1,13 @@
 extends Node2D
 
 @export var basic_square_scene: PackedScene
+@export var round_end_ui_scene: PackedScene
 
 func _init() -> void:
 	pass
 
 func _ready() -> void:
 	pass
-
-func spawn_basic_square() -> void:
-	var basic_square_instance = preload("res://Characters/basic_square.tscn")
-	var basic_square = basic_square_instance.instantiate()
-	add_child(basic_square)
-
 
 func _on_basic_square_timer_timeout() -> void:
 	var mob = basic_square_scene.instantiate()
@@ -46,6 +41,10 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 	var parent = area.get_parent()
 	if parent.is_in_group("enemies"):
 		GameData.basic_square_deaths += 1
+		GameData.total_enemy_deaths += 1
 		parent.queue_free()
+		if GameData.total_enemy_deaths >= GameData.max_deaths:
+			var round_end_ui = round_end_ui_scene.instantiate()
+			add_child(round_end_ui)
 	if parent.is_in_group("bullets"):
 		parent.queue_free()
