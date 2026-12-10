@@ -13,6 +13,7 @@ func _ready() -> void:
 	
 func enemy_dead() -> void:
 	GameData.currency += reward_currency
+	GameData.total_enemy_deaths += 1
 	self.queue_free()
 		
 func take_damage(damage) -> void:

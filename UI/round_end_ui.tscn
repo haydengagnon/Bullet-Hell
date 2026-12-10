@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://druiqv6yg427"]
+
+[ext_resource type="Theme" uid="uid://dq834wa4c74nk" path="res://Themes/menu.tres" id="1_fy263"]
+[ext_resource type="Script" uid="uid://cel2y11thm23f" path="res://UI/round_end_ui.gd" id="1_mq1hw"]
+
+[node name="RoundEndUI" type="CanvasLayer" unique_id=1767449110]
+script = ExtResource("1_mq1hw")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=151510831]
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1061571448]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="UpgradeButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1500618369]
+layout_mode = 2
+theme = ExtResource("1_fy263")
+text = "Upgrade"
+
+[node name="PlayAgainButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=320794217]
+layout_mode = 2
+theme = ExtResource("1_fy263")
+text = "Play Again"
+
+[connection signal="button_down" from="CenterContainer/VBoxContainer/UpgradeButton" to="." method="_on_upgrade_button_button_down"]
+[connection signal="button_down" from="CenterContainer/VBoxContainer/PlayAgainButton" to="." method="_on_play_again_button_button_down"]
