@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://ducaal4gongkd" path="res://UI/main_menu.gd" id="1_tk8dj"]
 
 [node name="MainMenu" type="CanvasLayer" unique_id=1617025989]
+process_mode = 3
 script = ExtResource("1_tk8dj")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=188630870]

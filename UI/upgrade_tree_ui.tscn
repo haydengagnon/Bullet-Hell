@@ -26,6 +26,7 @@ region = Rect2(16, 0, 16, 16)
 texture = SubResource("AtlasTexture_eos8v")
 
 [node name="UpgradeTreeUI" type="CanvasLayer" unique_id=2126610613]
+process_mode = 3
 script = ExtResource("1_ki0kh")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1325040953]
