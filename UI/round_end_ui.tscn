@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://cel2y11thm23f" path="res://UI/round_end_ui.gd" id="1_mq1hw"]
 
 [node name="RoundEndUI" type="CanvasLayer" unique_id=1767449110]
+process_mode = 3
 script = ExtResource("1_mq1hw")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=151510831]

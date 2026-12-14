@@ -9,7 +9,7 @@ func _init() -> void:
 func _ready() -> void:
 	pass
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	move_and_slide()
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
@@ -19,5 +19,5 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 
 
 func _on_health_depleted() -> void:
-	GameData.basic_square_deaths += 1
-	enemy_dead()
+	GameData.basic_square_kills += 1
+	enemy_killed()

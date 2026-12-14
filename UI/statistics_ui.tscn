@@ -1,3 +1,4 @@
 [gd_scene format=3 uid="uid://bgdsvade0wrnb"]
 
 [node name="StatisticsUI" type="CanvasLayer" unique_id=2021000093]
+process_mode = 3
