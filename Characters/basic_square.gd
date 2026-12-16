@@ -17,7 +17,6 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 	if parent.is_in_group("bullets"):
 		take_damage(parent.damage)
 
-
 func _on_health_depleted() -> void:
 	GameData.basic_square_kills += 1
 	enemy_killed()
