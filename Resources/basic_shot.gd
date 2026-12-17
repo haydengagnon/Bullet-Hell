@@ -1,10 +1,10 @@
 extends Bullet
 
 func _init() -> void:
-	speed = GameData.basic_shot_speed
+	speed = PlayerData.basic_shot_speed
 	on_cooldown = false
-	damage = GameData.basic_shot_damage
-	piercing = GameData.basic_shot_piercing
+	damage = PlayerData.basic_shot_damage
+	piercing = PlayerData.basic_shot_piercing
 
 func _ready() -> void:
 	target = get_global_mouse_position()

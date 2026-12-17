@@ -1,8 +1,8 @@
 class_name PlayerCharacter
 extends CharacterBody2D
 
-@export var health: int = 1
-@export var speed: int = 100
+@export var health: int = PlayerData.player_health
+@export var speed: int = PlayerData.player_speed
 var basic_shot_instance = preload("res://Resources/basic_shot.tscn")
 var basic_shot_on_cd: bool = false
 var shooting: bool = false
@@ -10,14 +10,14 @@ var shooting: bool = false
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("shoot"):
 		shooting = true
-	if event.is_action_released("shoot"):
+	elif event.is_action_released("shoot"):
 		shooting = false
 
 func get_movement_input() -> void:
 	var input_direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	velocity = input_direction * speed
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	get_movement_input()
 	move_and_slide()
 	if shooting:
