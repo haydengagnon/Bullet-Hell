@@ -8,11 +8,16 @@ var basic_square_kills: int
 var total_enemy_deaths: int
 var max_deaths: int = basic_square_max_spawns
 
-
-
 # Booleans
 var round_over: bool
 
 # Track user stats
+
+# Upgrades
+var basic_square_spawn_upgrade: int
+var basic_square_reward_upgrade: int
+var shot_speed_upgrade_one: int
+var perfect_clear_bonus_upgrade_one: int
+var shot_count_upgrade_one: int
 
 # Functions

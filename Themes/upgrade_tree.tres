@@ -36,8 +36,23 @@ border_width_bottom = 1
 border_color = Color(1, 1, 1, 1)
 border_blend = true
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d77cs"]
+bg_color = Color(0.6, 0.6, 0.6, 0.5882353)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+border_blend = true
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
 [resource]
 Button/styles/disabled = SubResource("StyleBoxFlat_ec5hj")
 Button/styles/hover = SubResource("StyleBoxFlat_1we7m")
 Button/styles/normal = SubResource("StyleBoxFlat_srdeu")
 Button/styles/pressed = SubResource("StyleBoxFlat_o8yhx")
+Label/font_sizes/font_size = 24
+Label/styles/normal = SubResource("StyleBoxFlat_d77cs")
