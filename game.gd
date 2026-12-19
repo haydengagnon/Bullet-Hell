@@ -51,7 +51,7 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 		if GameData.total_enemy_deaths >= GameData.max_deaths:
 			var round_end_ui = load("res://UI/round_end_ui.tscn").instantiate()
 			round_end_ui.upgrade.connect(open_upgrade_tree)
-			round_end_ui.play_again.connect(play_again)
+			round_end_ui.play_again.connect(play_again_button_selected)
 			add_child(round_end_ui)
 			$RoundEndUI.visible = true
 			player.visible = false
@@ -68,13 +68,11 @@ func end_current_round() -> void:
 	player.process_mode = Node.PROCESS_MODE_DISABLED
 
 func open_upgrade_tree() -> void:
-	var upgrade_ui = preload("res://UI/upgrade_tree_ui.tscn").instantiate()
-	upgrade_ui.play_again.connect(play_again)
+	var upgrade_ui = load("res://UI/upgrade_tree_ui.tscn").instantiate()
+	upgrade_ui.play_again.connect(play_again_button_selected)
 	upgrade_ui.exit_to_menu.connect(exit_to_menu_from_upgrade_tree)
 	add_child(upgrade_ui)
 
-func play_again() -> void:
-	pass
-
 func exit_to_menu_from_upgrade_tree() -> void:
-	pass
+	var main_menu_ui = load("res://UI/main_menu.tscn").instantiate()
+	add_child(main_menu_ui)
