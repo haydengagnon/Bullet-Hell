@@ -1,4 +1,27 @@
 [gd_scene format=3 uid="uid://lnynf7rj40dt"]
 
+[ext_resource type="Texture2D" uid="uid://dhnw87xlwknsx" path="res://Sprites/upgrades.png" id="1_r4raw"]
+[ext_resource type="Script" uid="uid://b4amc4tyru1kh" path="res://UI/in_game_ui.gd" id="1_trw78"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_615wv"]
+atlas = ExtResource("1_r4raw")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ki0kh"]
+texture = SubResource("AtlasTexture_615wv")
+
 [node name="InGameUI" type="CanvasLayer" unique_id=1100198749]
 process_mode = 3
+script = ExtResource("1_trw78")
+
+[node name="Panel" type="Panel" parent="." unique_id=239644245]
+offset_right = 64.0
+offset_bottom = 64.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_ki0kh")
+
+[node name="Label" type="Label" parent="." unique_id=2139170969]
+offset_left = 64.0
+offset_top = -4.0
+offset_right = 256.0
+offset_bottom = 60.0
+resize_font_to_fit = true

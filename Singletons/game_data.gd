@@ -1,7 +1,7 @@
 extends Node
 
 # Track current game data
-var currency: int
+var currency: int = 0
 var basic_square_spawns: int
 var basic_square_max_spawns: int = 10
 var basic_square_kills: int
@@ -21,3 +21,5 @@ var perfect_clear_bonus_upgrade_one: int
 var shot_count_upgrade_one: int
 
 # Functions
+func update_stats() -> void:
+	basic_square_max_spawns = basic_square_max_spawns + (basic_square_spawn_upgrade * 2)

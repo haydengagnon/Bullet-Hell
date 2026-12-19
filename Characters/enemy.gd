@@ -7,6 +7,7 @@ extends CharacterBody2D
 @onready var damage
 
 signal health_depleted
+signal end_round
 
 func _ready() -> void:
 	pass
@@ -14,6 +15,8 @@ func _ready() -> void:
 func enemy_killed() -> void:
 	GameData.currency += reward_currency
 	GameData.total_enemy_deaths += 1
+	if GameData.total_enemy_deaths >= GameData.max_deaths:
+		end_round.emit()
 	self.queue_free()
 		
 func take_damage(damage_to_take: int) -> void:

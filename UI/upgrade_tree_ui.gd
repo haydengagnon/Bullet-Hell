@@ -5,6 +5,9 @@ var position_before_drag_event: Vector2
 var position_before_drag_camera: Vector2
 var dragging: bool
 
+signal play_again
+signal exit_to_menu
+
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("pan_camera"):
 		position_before_drag_event = event.global_position
@@ -23,11 +26,22 @@ func _input(event: InputEvent) -> void:
 	if camera.global_position.y > get_viewport().get_visible_rect().size.y - ((get_viewport().get_visible_rect().size.y / 2) / camera.zoom.y):
 		camera.global_position.y = get_viewport().get_visible_rect().size.y - ((get_viewport().get_visible_rect().size.y / 2) / camera.zoom.y)
 
+# Menu button signals
+func _on_play_again_button_button_down() -> void:
+	play_again.emit()
+
+func _on_exit_game_button_button_down() -> void:
+	exit_to_menu.emit()
+
 # Shot speed button one signals
 func _on_shot_speed_one_button_down() -> void:
 	if GameData.shot_speed_upgrade_one < 5:
-		GameData.shot_speed_upgrade_one += 1
-		
+		var cost = 3 * ((GameData.basic_square_spawn_upgrade + 1)^2)
+		if GameData.currency >= cost:
+			GameData.currency -= cost
+			GameData.basic_square_spawn_upgrade += 1
+			GameData.update_stats()
+
 func _on_shot_speed_one_mouse_entered() -> void:
 	$CenterContainer/GridContainer/ShotSpeedOne/Label.visible = true
 	
