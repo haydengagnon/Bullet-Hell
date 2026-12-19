@@ -32,6 +32,7 @@ func _on_play_again_button_button_down() -> void:
 
 func _on_exit_game_button_button_down() -> void:
 	exit_to_menu.emit()
+	self.queue_free()
 
 # Shot speed button one signals
 func _on_shot_speed_one_button_down() -> void:
