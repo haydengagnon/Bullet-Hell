@@ -14,6 +14,9 @@ func _on_basic_square_timer_timeout() -> void:
 	var mob_spawn_location = $MobPath/MobSpawnLocation
 	mob_spawn_location.progress_ratio = randf()
 	mob.position = mob_spawn_location.position
+	mob.health_depleted.connect($InGameUI.update_currency)
+	mob.health_depleted.connect(mob.enemy_killed)
+	mob.end_round.connect(end_current_round)
 	if mob_spawn_location.position.x <= 1:
 		mob.velocity = Vector2(mob.speed + randf_range(-10, 10), 0)
 	elif mob_spawn_location.position.x >= get_viewport().get_visible_rect().size.x - 1:
@@ -32,6 +35,9 @@ func _on_start_timer_timeout() -> void:
 	$BasicSquareTimer.start()
 
 func _on_main_menu_start_game() -> void:
+	var in_game_ui = load("res://UI/in_game_ui.tscn").instantiate()
+	add_child(in_game_ui)
+	in_game_ui.update_currency()
 	var player_instance = load("res://Characters/player_character.tscn")
 	player = player_instance.instantiate()
 	player.position = get_viewport().get_visible_rect().size / 2 
@@ -43,9 +49,11 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 	if parent.is_in_group("enemies"):
 		parent.enemy_out_of_bounds()
 		if GameData.total_enemy_deaths >= GameData.max_deaths:
-			var round_end_ui = preload("res://UI/round_end_ui.tscn").instantiate()
-			round_end_ui.play_again.connect(play_again_button_selected)
+			var round_end_ui = load("res://UI/round_end_ui.tscn").instantiate()
+			round_end_ui.upgrade.connect(open_upgrade_tree)
+			round_end_ui.play_again.connect(play_again)
 			add_child(round_end_ui)
+			$RoundEndUI.visible = true
 			player.visible = false
 			player.process_mode = Node.PROCESS_MODE_DISABLED
 	if parent.is_in_group("bullets"):
@@ -53,3 +61,15 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 
 func play_again_button_selected() -> void:
 	print("run it back!")
+
+func end_current_round() -> void:
+	$RoundEndUI.visible = true
+	player.visible = false
+	player.process_mode = Node.PROCESS_MODE_DISABLED
+
+func open_upgrade_tree() -> void:
+	var upgrade_ui = preload("res://UI/upgrade_tree_ui.tscn").instantiate()
+	add_child(upgrade_ui)
+
+func play_again() -> void:
+	pass
