@@ -1,15 +1,16 @@
 extends Node
 
 # Track current game data
-var currency: int = 0
+const base_square_spawns = 10
+var currency: int
 var basic_square_spawns: int
-var basic_square_max_spawns: int = 10
+var basic_square_max_spawns: int
 var basic_square_kills: int
+var total_enemy_kills: int
 var total_enemy_deaths: int
 var max_deaths: int = basic_square_max_spawns
 
 # Booleans
-var round_over: bool
 
 # Track user stats
 
@@ -20,6 +21,15 @@ var shot_speed_upgrade_one: int
 var perfect_clear_bonus_upgrade_one: int
 var shot_count_upgrade_one: int
 
+func _init() -> void:
+	currency = 0
+	basic_square_spawn_upgrade = 0
+	basic_square_reward_upgrade = 0
+	shot_speed_upgrade_one = 0
+	perfect_clear_bonus_upgrade_one = 0
+	shot_count_upgrade_one = 0
+
 # Functions
 func update_stats() -> void:
-	basic_square_max_spawns = basic_square_max_spawns + (basic_square_spawn_upgrade * 2)
+	basic_square_max_spawns = base_square_spawns + (basic_square_spawn_upgrade * 2)
+	max_deaths = basic_square_max_spawns

@@ -18,20 +18,6 @@ region = Rect2(0, 0, 16, 16)
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0mdr1"]
 texture = SubResource("AtlasTexture_nynrc")
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_eos8v"]
-atlas = ExtResource("1_nynrc")
-region = Rect2(16, 0, 16, 16)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_615wv"]
-texture = SubResource("AtlasTexture_eos8v")
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_615wv"]
-atlas = ExtResource("1_nynrc")
-region = Rect2(16, 16, 16, 16)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ki0kh"]
-texture = SubResource("AtlasTexture_615wv")
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ec5hj"]
 content_margin_left = 5.0
 content_margin_right = 5.0
@@ -46,7 +32,7 @@ border_blend = true
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1we7m"]
 content_margin_left = 5.0
 content_margin_right = 5.0
-bg_color = Color(0.27387288, 0.2738727, 0.27387273, 1)
+bg_color = Color(0.39308554, 0.39308554, 0.39308533, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
@@ -76,11 +62,90 @@ border_width_bottom = 1
 border_color = Color(1, 1, 1, 1)
 border_blend = true
 
-[sub_resource type="Theme" id="Theme_ki0kh"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d77cs"]
+bg_color = Color(0, 0, 0, 0.39215687)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+border_blend = true
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="Theme" id="Theme_eos8v"]
 Button/styles/disabled = SubResource("StyleBoxFlat_ec5hj")
 Button/styles/hover = SubResource("StyleBoxFlat_1we7m")
 Button/styles/normal = SubResource("StyleBoxFlat_srdeu")
 Button/styles/pressed = SubResource("StyleBoxFlat_o8yhx")
+Label/font_sizes/font_size = 12
+Label/styles/normal = SubResource("StyleBoxFlat_d77cs")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eos8v"]
+atlas = ExtResource("1_nynrc")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_615wv"]
+texture = SubResource("AtlasTexture_eos8v")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_615wv"]
+atlas = ExtResource("1_nynrc")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ki0kh"]
+texture = SubResource("AtlasTexture_615wv")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_615wv"]
+content_margin_left = 5.0
+content_margin_right = 5.0
+bg_color = Color(0.66656864, 0.6665687, 0.66656864, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lbr3j"]
+content_margin_left = 5.0
+content_margin_right = 5.0
+bg_color = Color(0.27387288, 0.2738727, 0.27387273, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_svox4"]
+content_margin_left = 5.0
+content_margin_right = 5.0
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2jn0s"]
+content_margin_left = 5.0
+content_margin_right = 5.0
+bg_color = Color(0.17283279, 0.17283264, 0.17283267, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+border_blend = true
+
+[sub_resource type="Theme" id="Theme_ki0kh"]
+Button/styles/disabled = SubResource("StyleBoxFlat_615wv")
+Button/styles/hover = SubResource("StyleBoxFlat_lbr3j")
+Button/styles/normal = SubResource("StyleBoxFlat_svox4")
+Button/styles/pressed = SubResource("StyleBoxFlat_2jn0s")
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_eos8v"]
 load_path = "res://.godot/imported/upgrades.png-6dbdc8d7071a1391378e9f256b80645e.ctex"
@@ -177,7 +242,6 @@ script = ExtResource("1_ki0kh")
 
 [node name="UpgradeCamera" type="Camera2D" parent="." unique_id=1684287897]
 position = Vector2(960, 540)
-enabled = false
 zoom = Vector2(2, 2)
 limit_left = 0
 limit_top = 0
@@ -237,9 +301,10 @@ theme = ExtResource("1_0mdr1")
 visible = false
 z_index = 1
 layout_mode = 0
-offset_left = -100.0
-offset_top = -36.0
-offset_right = 133.0
+offset_left = -44.0
+offset_top = -20.0
+offset_right = 76.0
+offset_bottom = -1.0
 theme = ExtResource("1_0mdr1")
 text = "Basic Square Spawn"
 
@@ -260,9 +325,10 @@ theme = ExtResource("1_0mdr1")
 visible = false
 z_index = 1
 layout_mode = 0
-offset_left = -2.0
-offset_top = -12.0
-offset_right = 34.0
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 50.0
+offset_bottom = -1.0
 theme = ExtResource("1_0mdr1")
 text = "Shot Speed"
 
@@ -278,6 +344,17 @@ custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 theme = ExtResource("1_0mdr1")
 
+[node name="Label" type="Label" parent="CenterContainer/GridContainer/ShotCountOne" unique_id=1647749794]
+visible = false
+z_index = 1
+layout_mode = 0
+offset_left = -18.0
+offset_top = -20.0
+offset_right = 49.0
+offset_bottom = -1.25
+theme = SubResource("Theme_eos8v")
+text = "Shot Count"
+
 [node name="Panel" type="Panel" parent="CenterContainer/GridContainer/ShotCountOne" unique_id=694555515]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 0
@@ -291,6 +368,17 @@ custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 theme = ExtResource("1_0mdr1")
 
+[node name="Label" type="Label" parent="CenterContainer/GridContainer/BasicSquareRewardOne" unique_id=856316936]
+visible = false
+z_index = 1
+layout_mode = 0
+offset_left = -42.0
+offset_top = -20.0
+offset_right = 74.0
+offset_bottom = -1.0
+theme = ExtResource("1_0mdr1")
+text = "Red Square Reward"
+
 [node name="Panel" type="Panel" parent="CenterContainer/GridContainer/BasicSquareRewardOne" unique_id=1509656875]
 custom_minimum_size = Vector2(32, 32)
 custom_maximum_size = Vector2(32, 32)
@@ -301,6 +389,7 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_ki0kh")
 
 [node name="Button" type="Button" parent="CenterContainer/GridContainer" unique_id=269095636]
+visible = false
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 theme = SubResource("Theme_ki0kh")
@@ -314,6 +403,7 @@ offset_bottom = 40.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_2jn0s")
 
 [node name="Button2" type="Button" parent="CenterContainer/GridContainer" unique_id=186772321]
+visible = false
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 theme = SubResource("Theme_ki0kh")
@@ -327,6 +417,7 @@ offset_bottom = 40.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_gw13o")
 
 [node name="Button3" type="Button" parent="CenterContainer/GridContainer" unique_id=1559735526]
+visible = false
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 theme = SubResource("Theme_ki0kh")
@@ -340,6 +431,7 @@ offset_bottom = 40.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_g0rcj")
 
 [node name="Button4" type="Button" parent="CenterContainer/GridContainer" unique_id=1450406152]
+visible = false
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 theme = SubResource("Theme_ki0kh")
@@ -353,6 +445,7 @@ offset_bottom = 40.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_163qu")
 
 [node name="Button5" type="Button" parent="CenterContainer/GridContainer" unique_id=1216843505]
+visible = false
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 theme = SubResource("Theme_ki0kh")
@@ -366,6 +459,7 @@ offset_bottom = 40.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_pb4et")
 
 [node name="Button6" type="Button" parent="CenterContainer/GridContainer" unique_id=474683509]
+visible = false
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 theme = SubResource("Theme_ki0kh")
@@ -379,6 +473,7 @@ offset_bottom = 40.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_ta5ff")
 
 [node name="Button7" type="Button" parent="CenterContainer/GridContainer" unique_id=1002104055]
+visible = false
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 theme = SubResource("Theme_ki0kh")
@@ -392,6 +487,7 @@ offset_bottom = 40.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_iebev")
 
 [node name="Button8" type="Button" parent="CenterContainer/GridContainer" unique_id=2096783172]
+visible = false
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 theme = SubResource("Theme_ki0kh")
