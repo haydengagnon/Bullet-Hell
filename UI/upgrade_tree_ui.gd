@@ -29,6 +29,7 @@ func _input(event: InputEvent) -> void:
 # Menu button signals
 func _on_play_again_button_button_down() -> void:
 	play_again.emit()
+	self.queue_free()
 
 func _on_exit_game_button_button_down() -> void:
 	exit_to_menu.emit()
@@ -37,7 +38,7 @@ func _on_exit_game_button_button_down() -> void:
 # Shot speed button one signals
 func _on_shot_speed_one_button_down() -> void:
 	if GameData.shot_speed_upgrade_one < 5:
-		var cost = 3 * ((GameData.basic_square_spawn_upgrade + 1)^2)
+		var cost = 4 * ((GameData.basic_square_spawn_upgrade + 1)^2)
 		if GameData.currency >= cost:
 			GameData.currency -= cost
 			GameData.basic_square_spawn_upgrade += 1
@@ -52,7 +53,12 @@ func _on_shot_speed_one_mouse_exited() -> void:
 # Basic square spawn button one signals
 func _on_basic_square_spawn_one_button_down() -> void:
 	if GameData.basic_square_spawn_upgrade < 10:
-		GameData.basic_square_spawn_upgrade += 1
+		var cost = 3 * ((GameData.basic_square_spawn_upgrade + 1)^2)
+		if GameData.currency >= cost:
+			GameData.currency -= cost
+			GameData.basic_square_spawn_upgrade += 1
+			GameData.update_stats()
+			PlayerData.update_stats()
 
 func _on_basic_square_spawn_one_mouse_entered() -> void:
 	$CenterContainer/GridContainer/BasicSquareSpawnOne/Label.visible = true

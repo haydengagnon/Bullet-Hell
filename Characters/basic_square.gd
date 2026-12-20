@@ -3,7 +3,7 @@ extends Enemy
 func _init() -> void:
 	health = 1
 	speed = 100
-	reward_currency = 1
+	reward_currency = 1 + (GameData.basic_square_reward_upgrade)
 	damage = 1
 	
 func _ready() -> void:

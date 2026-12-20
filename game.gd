@@ -53,14 +53,17 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 			round_end_ui.upgrade.connect(open_upgrade_tree)
 			round_end_ui.play_again.connect(play_again_button_selected)
 			add_child(round_end_ui)
-			$RoundEndUI.visible = true
 			player.visible = false
 			player.process_mode = Node.PROCESS_MODE_DISABLED
 	if parent.is_in_group("bullets"):
 		parent.queue_free()
 
 func play_again_button_selected() -> void:
-	print("run it back!")
+	GameData.total_enemy_deaths = 0
+	player.visible = true
+	player.process_mode = Node.PROCESS_MODE_INHERIT
+	$StartTimer.start()
+	
 
 func end_current_round() -> void:
 	$RoundEndUI.visible = true
