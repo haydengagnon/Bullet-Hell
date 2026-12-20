@@ -15,6 +15,7 @@ func _ready() -> void:
 func enemy_killed() -> void:
 	GameData.currency += reward_currency
 	GameData.total_enemy_deaths += 1
+	GameData.total_enemy_kills += 1
 	if GameData.total_enemy_deaths >= GameData.max_deaths:
 		end_round.emit()
 	self.queue_free()
@@ -22,6 +23,7 @@ func enemy_killed() -> void:
 func take_damage(damage_to_take: int) -> void:
 	health -= damage_to_take
 	if health <= 0:
+		enemy_killed()
 		health_depleted.emit()
 
 func enemy() -> void:
