@@ -1,13 +1,16 @@
 class_name PlayerCharacter
 extends CharacterBody2D
 
-@export var health: int = PlayerData.player_health
-@export var speed: int = PlayerData.player_speed
+@export var health: int
+@export var speed: int
 var basic_shot_instance = preload("res://Resources/basic_shot.tscn")
 var basic_shot_on_cd: bool = false
 var shooting: bool = false
 
 signal you_died
+
+func _ready() -> void:
+	update_player_character_stats()
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("shoot"):

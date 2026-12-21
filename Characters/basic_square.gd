@@ -15,6 +15,8 @@ func _physics_process(_delta: float) -> void:
 func _on_area_2d_area_entered(area: Area2D) -> void:
 	var parent = area.get_parent()
 	if parent.is_in_group("bullets"):
+		if targetable:
+			parent.reduce_piercing()
 		take_damage(parent.damage)
 
 func _on_health_depleted() -> void:

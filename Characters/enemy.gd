@@ -5,6 +5,7 @@ extends CharacterBody2D
 @onready var speed
 @onready var reward_currency
 @onready var damage
+var targetable = true
 
 signal health_depleted
 signal end_round
@@ -21,15 +22,16 @@ func enemy_killed() -> void:
 	self.queue_free()
 		
 func take_damage(damage_to_take: int) -> void:
-	health -= damage_to_take
-	if health <= 0:
-		enemy_killed()
-		health_depleted.emit()
+	if targetable:
+		health -= damage_to_take
+		if health <= 0:
+			targetable = false
+			enemy_killed()
+			health_depleted.emit()
 
 func enemy() -> void:
 	pass
 
 func enemy_out_of_bounds() -> void:
 	GameData.total_enemy_deaths += 1
-	print("out of bounds hoe")
 	self.queue_free()
