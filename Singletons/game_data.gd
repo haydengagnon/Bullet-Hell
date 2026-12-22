@@ -5,14 +5,16 @@ const base_square_spawns = 10
 var currency: int
 var basic_square_spawns: int
 var basic_square_max_spawns: int
-var basic_square_kills: int
-var total_enemy_kills: int
 var total_enemy_deaths: int
 var max_deaths: int = basic_square_max_spawns
 
 # Booleans
 
-# Track user stats
+# Track fun stats
+var total_basic_shots: int
+var total_shots: int
+var basic_square_kills: int
+var total_enemy_kills: int
 
 # Upgrades
 var basic_square_spawn_upgrade: int
