@@ -97,144 +97,6 @@ region = Rect2(16, 16, 16, 16)
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ki0kh"]
 texture = SubResource("AtlasTexture_615wv")
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_615wv"]
-content_margin_left = 5.0
-content_margin_right = 5.0
-bg_color = Color(0.66656864, 0.6665687, 0.66656864, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(1, 1, 1, 1)
-border_blend = true
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lbr3j"]
-content_margin_left = 5.0
-content_margin_right = 5.0
-bg_color = Color(0.27387288, 0.2738727, 0.27387273, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(1, 1, 1, 1)
-border_blend = true
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_svox4"]
-content_margin_left = 5.0
-content_margin_right = 5.0
-bg_color = Color(0, 0, 0, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(1, 1, 1, 1)
-border_blend = true
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2jn0s"]
-content_margin_left = 5.0
-content_margin_right = 5.0
-bg_color = Color(0.17283279, 0.17283264, 0.17283267, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(1, 1, 1, 1)
-border_blend = true
-
-[sub_resource type="Theme" id="Theme_ki0kh"]
-Button/styles/disabled = SubResource("StyleBoxFlat_615wv")
-Button/styles/hover = SubResource("StyleBoxFlat_lbr3j")
-Button/styles/normal = SubResource("StyleBoxFlat_svox4")
-Button/styles/pressed = SubResource("StyleBoxFlat_2jn0s")
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_eos8v"]
-load_path = "res://.godot/imported/upgrades.png-6dbdc8d7071a1391378e9f256b80645e.ctex"
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_lbr3j"]
-atlas = SubResource("CompressedTexture2D_eos8v")
-region = Rect2(-16, -8, 8, 8)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2jn0s"]
-resource_local_to_scene = true
-texture = SubResource("AtlasTexture_lbr3j")
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_svox4"]
-load_path = "res://.godot/imported/upgrades.png-6dbdc8d7071a1391378e9f256b80645e.ctex"
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_2jn0s"]
-atlas = SubResource("CompressedTexture2D_svox4")
-region = Rect2(-16, 0, 16, 16)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gw13o"]
-resource_local_to_scene = true
-texture = SubResource("AtlasTexture_2jn0s")
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ki0kh"]
-load_path = "res://.godot/imported/upgrades.png-6dbdc8d7071a1391378e9f256b80645e.ctex"
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_svox4"]
-atlas = SubResource("CompressedTexture2D_ki0kh")
-region = Rect2(-16, 16, 16, 16)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g0rcj"]
-resource_local_to_scene = true
-texture = SubResource("AtlasTexture_svox4")
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_615wv"]
-load_path = "res://.godot/imported/upgrades.png-6dbdc8d7071a1391378e9f256b80645e.ctex"
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_11pnb"]
-atlas = SubResource("CompressedTexture2D_615wv")
-region = Rect2(-16, 16, 16, 16)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_163qu"]
-resource_local_to_scene = true
-texture = SubResource("AtlasTexture_11pnb")
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_gw13o"]
-load_path = "res://.godot/imported/upgrades.png-6dbdc8d7071a1391378e9f256b80645e.ctex"
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_1bky4"]
-atlas = SubResource("CompressedTexture2D_gw13o")
-region = Rect2(-16, 16, 16, 16)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pb4et"]
-resource_local_to_scene = true
-texture = SubResource("AtlasTexture_1bky4")
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_g0rcj"]
-load_path = "res://.godot/imported/upgrades.png-6dbdc8d7071a1391378e9f256b80645e.ctex"
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_163qu"]
-atlas = SubResource("CompressedTexture2D_g0rcj")
-region = Rect2(-16, 16, 16, 16)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ta5ff"]
-resource_local_to_scene = true
-texture = SubResource("AtlasTexture_163qu")
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_pb4et"]
-load_path = "res://.godot/imported/upgrades.png-6dbdc8d7071a1391378e9f256b80645e.ctex"
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ta5ff"]
-atlas = SubResource("CompressedTexture2D_pb4et")
-region = Rect2(-16, 16, 16, 16)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_iebev"]
-resource_local_to_scene = true
-texture = SubResource("AtlasTexture_ta5ff")
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_iebev"]
-load_path = "res://.godot/imported/upgrades.png-6dbdc8d7071a1391378e9f256b80645e.ctex"
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_qfwsx"]
-atlas = SubResource("CompressedTexture2D_iebev")
-region = Rect2(-16, 16, 16, 16)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qfwsx"]
-resource_local_to_scene = true
-texture = SubResource("AtlasTexture_qfwsx")
-
 [node name="UpgradeTreeUI" type="CanvasLayer" unique_id=2126610613]
 process_mode = 3
 follow_viewport_enabled = true
@@ -247,6 +109,8 @@ limit_left = 0
 limit_top = 0
 limit_right = 1920
 limit_bottom = 1080
+position_smoothing_enabled = true
+position_smoothing_speed = 10.0
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=804580715]
 layer = 2
@@ -292,12 +156,18 @@ theme_override_constants/h_separation = 8
 theme_override_constants/v_separation = 8
 columns = 4
 
-[node name="BasicSquareSpawnOne" type="Button" parent="CenterContainer/GridContainer" unique_id=1108803103]
+[node name="BasicSquareSpawnOneControl" type="Control" parent="CenterContainer/GridContainer" unique_id=891132778]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
+
+[node name="BasicSquareSpawnOne" type="Button" parent="CenterContainer/GridContainer/BasicSquareSpawnOneControl" unique_id=1108803103]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
 theme = ExtResource("1_0mdr1")
 
-[node name="Label" type="Label" parent="CenterContainer/GridContainer/BasicSquareSpawnOne" unique_id=603350348]
+[node name="Label" type="Label" parent="CenterContainer/GridContainer/BasicSquareSpawnOneControl/BasicSquareSpawnOne" unique_id=603350348]
 visible = false
 z_index = 1
 layout_mode = 0
@@ -308,7 +178,7 @@ offset_bottom = -1.0
 theme = ExtResource("1_0mdr1")
 text = "Basic Square Spawn"
 
-[node name="Panel" type="Panel" parent="CenterContainer/GridContainer/BasicSquareSpawnOne" unique_id=1038224153]
+[node name="Panel" type="Panel" parent="CenterContainer/GridContainer/BasicSquareSpawnOneControl/BasicSquareSpawnOne" unique_id=1038224153]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 0
 offset_right = 32.0
@@ -316,12 +186,18 @@ offset_bottom = 32.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_eos8v")
 
-[node name="ShotSpeedOne" type="Button" parent="CenterContainer/GridContainer" unique_id=276254098]
+[node name="ShotSpeedOneControl" type="Control" parent="CenterContainer/GridContainer" unique_id=1144792094]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
+
+[node name="ShotSpeedOne" type="Button" parent="CenterContainer/GridContainer/ShotSpeedOneControl" unique_id=276254098]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
 theme = ExtResource("1_0mdr1")
 
-[node name="Label" type="Label" parent="CenterContainer/GridContainer/ShotSpeedOne" unique_id=457057394]
+[node name="Label" type="Label" parent="CenterContainer/GridContainer/ShotSpeedOneControl/ShotSpeedOne" unique_id=457057394]
 visible = false
 z_index = 1
 layout_mode = 0
@@ -332,19 +208,25 @@ offset_bottom = -1.0
 theme = ExtResource("1_0mdr1")
 text = "Shot Speed"
 
-[node name="Panel" type="Panel" parent="CenterContainer/GridContainer/ShotSpeedOne" unique_id=724016412]
+[node name="Panel" type="Panel" parent="CenterContainer/GridContainer/ShotSpeedOneControl/ShotSpeedOne" unique_id=724016412]
 layout_mode = 0
 offset_right = 32.0
 offset_bottom = 32.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_0mdr1")
 
-[node name="ShotCountOne" type="Button" parent="CenterContainer/GridContainer" unique_id=1405579628]
+[node name="ShotCountOneControl" type="Control" parent="CenterContainer/GridContainer" unique_id=469111021]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
+
+[node name="ShotCountOne" type="Button" parent="CenterContainer/GridContainer/ShotCountOneControl" unique_id=1405579628]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
 theme = ExtResource("1_0mdr1")
 
-[node name="Label" type="Label" parent="CenterContainer/GridContainer/ShotCountOne" unique_id=1647749794]
+[node name="Label" type="Label" parent="CenterContainer/GridContainer/ShotCountOneControl/ShotCountOne" unique_id=1647749794]
 visible = false
 z_index = 1
 layout_mode = 0
@@ -355,7 +237,7 @@ offset_bottom = -1.25
 theme = SubResource("Theme_eos8v")
 text = "Shot Count"
 
-[node name="Panel" type="Panel" parent="CenterContainer/GridContainer/ShotCountOne" unique_id=694555515]
+[node name="Panel" type="Panel" parent="CenterContainer/GridContainer/ShotCountOneControl/ShotCountOne" unique_id=694555515]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 0
 offset_right = 32.0
@@ -363,12 +245,18 @@ offset_bottom = 32.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_615wv")
 
-[node name="BasicSquareRewardOne" type="Button" parent="CenterContainer/GridContainer" unique_id=9184052]
+[node name="BasicSquareRewardOneControl" type="Control" parent="CenterContainer/GridContainer" unique_id=2005812829]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
+
+[node name="BasicSquareRewardOne" type="Button" parent="CenterContainer/GridContainer/BasicSquareRewardOneControl" unique_id=9184052]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
 theme = ExtResource("1_0mdr1")
 
-[node name="Label" type="Label" parent="CenterContainer/GridContainer/BasicSquareRewardOne" unique_id=856316936]
+[node name="Label" type="Label" parent="CenterContainer/GridContainer/BasicSquareRewardOneControl/BasicSquareRewardOne" unique_id=856316936]
 visible = false
 z_index = 1
 layout_mode = 0
@@ -379,7 +267,7 @@ offset_bottom = -1.0
 theme = ExtResource("1_0mdr1")
 text = "Red Square Reward"
 
-[node name="Panel" type="Panel" parent="CenterContainer/GridContainer/BasicSquareRewardOne" unique_id=1509656875]
+[node name="Panel" type="Panel" parent="CenterContainer/GridContainer/BasicSquareRewardOneControl/BasicSquareRewardOne" unique_id=1509656875]
 custom_minimum_size = Vector2(32, 32)
 custom_maximum_size = Vector2(32, 32)
 layout_mode = 0
@@ -388,129 +276,17 @@ offset_bottom = 40.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_ki0kh")
 
-[node name="Button" type="Button" parent="CenterContainer/GridContainer" unique_id=269095636]
-visible = false
-custom_minimum_size = Vector2(32, 32)
-layout_mode = 2
-theme = SubResource("Theme_ki0kh")
-
-[node name="Panel" type="Panel" parent="CenterContainer/GridContainer/Button" unique_id=398105783]
-custom_minimum_size = Vector2(32, 32)
-custom_maximum_size = Vector2(32, 32)
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-theme_override_styles/panel = SubResource("StyleBoxTexture_2jn0s")
-
-[node name="Button2" type="Button" parent="CenterContainer/GridContainer" unique_id=186772321]
-visible = false
-custom_minimum_size = Vector2(32, 32)
-layout_mode = 2
-theme = SubResource("Theme_ki0kh")
-
-[node name="Panel" type="Panel" parent="CenterContainer/GridContainer/Button2" unique_id=1379497939]
-custom_minimum_size = Vector2(32, 32)
-custom_maximum_size = Vector2(32, 32)
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-theme_override_styles/panel = SubResource("StyleBoxTexture_gw13o")
-
-[node name="Button3" type="Button" parent="CenterContainer/GridContainer" unique_id=1559735526]
-visible = false
-custom_minimum_size = Vector2(32, 32)
-layout_mode = 2
-theme = SubResource("Theme_ki0kh")
-
-[node name="Panel" type="Panel" parent="CenterContainer/GridContainer/Button3" unique_id=1916724321]
-custom_minimum_size = Vector2(32, 32)
-custom_maximum_size = Vector2(32, 32)
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-theme_override_styles/panel = SubResource("StyleBoxTexture_g0rcj")
-
-[node name="Button4" type="Button" parent="CenterContainer/GridContainer" unique_id=1450406152]
-visible = false
-custom_minimum_size = Vector2(32, 32)
-layout_mode = 2
-theme = SubResource("Theme_ki0kh")
-
-[node name="Panel" type="Panel" parent="CenterContainer/GridContainer/Button4" unique_id=1701080345]
-custom_minimum_size = Vector2(32, 32)
-custom_maximum_size = Vector2(32, 32)
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-theme_override_styles/panel = SubResource("StyleBoxTexture_163qu")
-
-[node name="Button5" type="Button" parent="CenterContainer/GridContainer" unique_id=1216843505]
-visible = false
-custom_minimum_size = Vector2(32, 32)
-layout_mode = 2
-theme = SubResource("Theme_ki0kh")
-
-[node name="Panel" type="Panel" parent="CenterContainer/GridContainer/Button5" unique_id=2032006752]
-custom_minimum_size = Vector2(32, 32)
-custom_maximum_size = Vector2(32, 32)
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-theme_override_styles/panel = SubResource("StyleBoxTexture_pb4et")
-
-[node name="Button6" type="Button" parent="CenterContainer/GridContainer" unique_id=474683509]
-visible = false
-custom_minimum_size = Vector2(32, 32)
-layout_mode = 2
-theme = SubResource("Theme_ki0kh")
-
-[node name="Panel" type="Panel" parent="CenterContainer/GridContainer/Button6" unique_id=958512712]
-custom_minimum_size = Vector2(32, 32)
-custom_maximum_size = Vector2(32, 32)
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-theme_override_styles/panel = SubResource("StyleBoxTexture_ta5ff")
-
-[node name="Button7" type="Button" parent="CenterContainer/GridContainer" unique_id=1002104055]
-visible = false
-custom_minimum_size = Vector2(32, 32)
-layout_mode = 2
-theme = SubResource("Theme_ki0kh")
-
-[node name="Panel" type="Panel" parent="CenterContainer/GridContainer/Button7" unique_id=1435367516]
-custom_minimum_size = Vector2(32, 32)
-custom_maximum_size = Vector2(32, 32)
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-theme_override_styles/panel = SubResource("StyleBoxTexture_iebev")
-
-[node name="Button8" type="Button" parent="CenterContainer/GridContainer" unique_id=2096783172]
-visible = false
-custom_minimum_size = Vector2(32, 32)
-layout_mode = 2
-theme = SubResource("Theme_ki0kh")
-
-[node name="Panel" type="Panel" parent="CenterContainer/GridContainer/Button8" unique_id=387864037]
-custom_minimum_size = Vector2(32, 32)
-custom_maximum_size = Vector2(32, 32)
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-theme_override_styles/panel = SubResource("StyleBoxTexture_qfwsx")
-
 [connection signal="button_down" from="CanvasLayer/Container/HBoxContainer/PlayAgainButton" to="." method="_on_play_again_button_button_down"]
 [connection signal="button_down" from="CanvasLayer/Container/HBoxContainer/ExitGameButton" to="." method="_on_exit_game_button_button_down"]
-[connection signal="button_down" from="CenterContainer/GridContainer/BasicSquareSpawnOne" to="." method="_on_basic_square_spawn_one_button_down"]
-[connection signal="mouse_entered" from="CenterContainer/GridContainer/BasicSquareSpawnOne" to="." method="_on_basic_square_spawn_one_mouse_entered"]
-[connection signal="mouse_exited" from="CenterContainer/GridContainer/BasicSquareSpawnOne" to="." method="_on_basic_square_spawn_one_mouse_exited"]
-[connection signal="button_down" from="CenterContainer/GridContainer/ShotSpeedOne" to="." method="_on_shot_speed_one_button_down"]
-[connection signal="mouse_entered" from="CenterContainer/GridContainer/ShotSpeedOne" to="." method="_on_shot_speed_one_mouse_entered"]
-[connection signal="mouse_exited" from="CenterContainer/GridContainer/ShotSpeedOne" to="." method="_on_shot_speed_one_mouse_exited"]
-[connection signal="button_down" from="CenterContainer/GridContainer/ShotCountOne" to="." method="_on_shot_count_one_button_down"]
-[connection signal="mouse_entered" from="CenterContainer/GridContainer/ShotCountOne" to="." method="_on_shot_count_one_mouse_entered"]
-[connection signal="mouse_exited" from="CenterContainer/GridContainer/ShotCountOne" to="." method="_on_shot_count_one_mouse_exited"]
-[connection signal="button_down" from="CenterContainer/GridContainer/BasicSquareRewardOne" to="." method="_on_basic_square_reward_one_button_down"]
-[connection signal="mouse_entered" from="CenterContainer/GridContainer/BasicSquareRewardOne" to="." method="_on_basic_square_reward_one_mouse_entered"]
-[connection signal="mouse_exited" from="CenterContainer/GridContainer/BasicSquareRewardOne" to="." method="_on_basic_square_reward_one_mouse_exited"]
+[connection signal="button_down" from="CenterContainer/GridContainer/BasicSquareSpawnOneControl/BasicSquareSpawnOne" to="." method="_on_basic_square_spawn_one_button_down"]
+[connection signal="mouse_entered" from="CenterContainer/GridContainer/BasicSquareSpawnOneControl/BasicSquareSpawnOne" to="." method="_on_basic_square_spawn_one_mouse_entered"]
+[connection signal="mouse_exited" from="CenterContainer/GridContainer/BasicSquareSpawnOneControl/BasicSquareSpawnOne" to="." method="_on_basic_square_spawn_one_mouse_exited"]
+[connection signal="button_down" from="CenterContainer/GridContainer/ShotSpeedOneControl/ShotSpeedOne" to="." method="_on_shot_speed_one_button_down"]
+[connection signal="mouse_entered" from="CenterContainer/GridContainer/ShotSpeedOneControl/ShotSpeedOne" to="." method="_on_shot_speed_one_mouse_entered"]
+[connection signal="mouse_exited" from="CenterContainer/GridContainer/ShotSpeedOneControl/ShotSpeedOne" to="." method="_on_shot_speed_one_mouse_exited"]
+[connection signal="button_down" from="CenterContainer/GridContainer/ShotCountOneControl/ShotCountOne" to="." method="_on_shot_count_one_button_down"]
+[connection signal="mouse_entered" from="CenterContainer/GridContainer/ShotCountOneControl/ShotCountOne" to="." method="_on_shot_count_one_mouse_entered"]
+[connection signal="mouse_exited" from="CenterContainer/GridContainer/ShotCountOneControl/ShotCountOne" to="." method="_on_shot_count_one_mouse_exited"]
+[connection signal="button_down" from="CenterContainer/GridContainer/BasicSquareRewardOneControl/BasicSquareRewardOne" to="." method="_on_basic_square_reward_one_button_down"]
+[connection signal="mouse_entered" from="CenterContainer/GridContainer/BasicSquareRewardOneControl/BasicSquareRewardOne" to="." method="_on_basic_square_reward_one_mouse_entered"]
+[connection signal="mouse_exited" from="CenterContainer/GridContainer/BasicSquareRewardOneControl/BasicSquareRewardOne" to="." method="_on_basic_square_reward_one_mouse_exited"]

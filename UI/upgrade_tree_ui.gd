@@ -1,6 +1,11 @@
 extends CanvasLayer
 
 @onready var camera = $UpgradeCamera
+@export var min_zoom := 1.0
+@export var max_zoom := 4.0
+@export var zoom_factor := 0.2
+@export var zoom_duration := 0.2
+var zoom_level: float = 2
 var position_before_drag_event: Vector2
 var position_before_drag_camera: Vector2
 var dragging: bool
@@ -17,7 +22,14 @@ func _input(event: InputEvent) -> void:
 	elif event.is_action_released("pan_camera"):
 		dragging = false
 	if dragging and event is InputEventMouseMotion:
-		camera.global_position = position_before_drag_camera + (position_before_drag_event - event.global_position)
+		camera.global_position = position_before_drag_camera + ((position_before_drag_event - event.global_position) / 2)
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
+			set_zoom_level(zoom_level + (zoom_factor * 0.5))
+			print("I think this works?")
+		if event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			set_zoom_level(zoom_level - (zoom_factor * 0.5))
+			print("This also works?")
 	if camera.global_position.x < (get_viewport().get_visible_rect().size.x / 2) / camera.zoom.x:
 		camera.global_position.x = (get_viewport().get_visible_rect().size.x / 2) / camera.zoom.x
 	if camera.global_position.x > get_viewport().get_visible_rect().size.x - ((get_viewport().get_visible_rect().size.x / 2) / camera.zoom.x):
@@ -26,6 +38,16 @@ func _input(event: InputEvent) -> void:
 		camera.global_position.y = (get_viewport().get_visible_rect().size.y / 2) / camera.zoom.y
 	if camera.global_position.y > get_viewport().get_visible_rect().size.y - ((get_viewport().get_visible_rect().size.y / 2) / camera.zoom.y):
 		camera.global_position.y = get_viewport().get_visible_rect().size.y - ((get_viewport().get_visible_rect().size.y / 2) / camera.zoom.y)
+
+func set_zoom_level(level: float, mouse_world_position = camera.get_global_mouse_position()) -> void:
+	var old_zoom_level = zoom_level
+	zoom_level = clampf(level, min_zoom, max_zoom)
+	
+	var direction = (mouse_world_position - camera.global_position)
+	var new_position = camera.global_position + direction - (direction / (zoom_level / old_zoom_level))
+	
+	camera.zoom = Vector2(zoom_level, zoom_level)
+	camera.global_position = new_position
 
 # Menu button signals
 func _on_play_again_button_button_down() -> void:
@@ -47,10 +69,10 @@ func _on_shot_speed_one_button_down() -> void:
 			update_ui.emit()
 
 func _on_shot_speed_one_mouse_entered() -> void:
-	$CenterContainer/GridContainer/ShotSpeedOne/Label.visible = true
+	$CenterContainer/GridContainer/ShotSpeedOneControl/ShotSpeedOne/Label.visible = true
 	
 func _on_shot_speed_one_mouse_exited() -> void:
-	$CenterContainer/GridContainer/ShotSpeedOne/Label.visible = false
+	$CenterContainer/GridContainer/ShotSpeedOneControl/ShotSpeedOne/Label.visible = false
 	
 # Basic square spawn button one signals
 func _on_basic_square_spawn_one_button_down() -> void:
@@ -64,10 +86,10 @@ func _on_basic_square_spawn_one_button_down() -> void:
 			update_ui.emit()
 
 func _on_basic_square_spawn_one_mouse_entered() -> void:
-	$CenterContainer/GridContainer/BasicSquareSpawnOne/Label.visible = true
+	$CenterContainer/GridContainer/BasicSquareSpawnOneControl/BasicSquareSpawnOne/Label.visible = true
 
 func _on_basic_square_spawn_one_mouse_exited() -> void:
-	$CenterContainer/GridContainer/BasicSquareSpawnOne/Label.visible = false
+	$CenterContainer/GridContainer/BasicSquareSpawnOneControl/BasicSquareSpawnOne/Label.visible = false
 
 # Basic square reward button one signals
 func _on_basic_square_reward_one_button_down() -> void:
@@ -80,10 +102,10 @@ func _on_basic_square_reward_one_button_down() -> void:
 			update_ui.emit()
 
 func _on_basic_square_reward_one_mouse_entered() -> void:
-	$CenterContainer/GridContainer/BasicSquareRewardOne/Label.visible = true
+	$CenterContainer/GridContainer/BasicSquareRewardOneControl/BasicSquareRewardOne/Label.visible = true
 
 func _on_basic_square_reward_one_mouse_exited() -> void:
-	$CenterContainer/GridContainer/BasicSquareRewardOne/Label.visible = false
+	$CenterContainer/GridContainer/BasicSquareRewardOneControl/BasicSquareRewardOne/Label.visible = false
 
 # Shot count upgrade one signals
 func _on_shot_count_one_button_down() -> void:
@@ -97,7 +119,7 @@ func _on_shot_count_one_button_down() -> void:
 			update_ui.emit()
 
 func _on_shot_count_one_mouse_entered() -> void:
-	$CenterContainer/GridContainer/ShotCountOne/Label.visible = true
+	$CenterContainer/GridContainer/ShotCountOneControl/ShotCountOne/Label.visible = true
 
 func _on_shot_count_one_mouse_exited() -> void:
-	$CenterContainer/GridContainer/ShotCountOne/Label.visible = false
+	$CenterContainer/GridContainer/ShotCountOneControl/ShotCountOne/Label.visible = false
