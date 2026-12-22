@@ -26,22 +26,7 @@ func _physics_process(_delta: float) -> void:
 	look_at(get_global_mouse_position())
 	get_movement_input()
 	move_and_slide()
-	if shooting:
-		if basic_shot_on_cd == false:
-			basic_shot_on_cd = true
-			$BasicShotCooldown.start()
-			if PlayerData.basic_shot_count == 1:
-				var shot = basic_shot_instance.instantiate()
-				shot.position = position
-				shot.look_at(shot.target)
-				add_sibling(shot)
-			elif PlayerData.basic_shot_count == 2:
-				var shot = basic_shot_instance.instantiate()
-				var shot2 = basic_shot_instance.instantiate()
-				shot.position = $BasicShotMarkerOne.global_position
-				shot2.position = $BasicShotMarkerTwo.global_position
-				add_sibling(shot)
-				add_sibling(shot2)
+	shooting_basic_shot()
 
 func take_damage(damage):
 	health -= damage
@@ -66,3 +51,24 @@ func update_player_character_stats() -> void:
 	health = PlayerData.player_health
 	speed = PlayerData.player_speed
 	
+func shooting_basic_shot() -> void:
+	if shooting:
+		if basic_shot_on_cd == false:
+			basic_shot_on_cd = true
+			$BasicShotCooldown.start()
+			if PlayerData.basic_shot_count == 1:
+				GameData.total_basic_shots += 1
+				GameData.total_shots += 1
+				var shot = basic_shot_instance.instantiate()
+				shot.position = position
+				shot.look_at(shot.target)
+				add_sibling(shot)
+			elif PlayerData.basic_shot_count == 2:
+				GameData.total_basic_shots += 2
+				GameData.total_shots += 2
+				var shot = basic_shot_instance.instantiate()
+				var shot2 = basic_shot_instance.instantiate()
+				shot.position = $BasicShotMarkerOne.global_position
+				shot2.position = $BasicShotMarkerTwo.global_position
+				add_sibling(shot)
+				add_sibling(shot2)
