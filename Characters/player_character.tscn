@@ -6,7 +6,7 @@
 radius = 8.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_efxb4"]
-bg_color = Color(3.5616756e-06, 0.9119278, 0.3226692, 1)
+bg_color = Color(0, 0.9137255, 0.32156864, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
