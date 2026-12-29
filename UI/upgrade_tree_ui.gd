@@ -65,6 +65,8 @@ func _on_shot_speed_one_button_down() -> void:
 			GameData.shot_speed_upgrade_one += 1
 			GameData.update_stats()
 			update_ui.emit()
+			if GameData.shot_speed_upgrade_one >= 5:
+				$CenterContainer/GridContainer/ShotSpeedOneControl/ShotSpeedOne.disabled = true
 
 func _on_shot_speed_one_mouse_entered() -> void:
 	$CenterContainer/GridContainer/ShotSpeedOneControl/ShotSpeedOne/Label.visible = true
@@ -82,6 +84,8 @@ func _on_basic_square_spawn_one_button_down() -> void:
 			GameData.update_stats()
 			PlayerData.update_player_stats()
 			update_ui.emit()
+			if GameData.basic_square_spawn_upgrade >= 10:
+				$CenterContainer/GridContainer/BasicSquareSpawnOneControl/BasicSquareSpawnOne.disabled = true
 
 func _on_basic_square_spawn_one_mouse_entered() -> void:
 	$CenterContainer/GridContainer/BasicSquareSpawnOneControl/BasicSquareSpawnOne/Label.visible = true
@@ -98,6 +102,8 @@ func _on_basic_square_reward_one_button_down() -> void:
 			GameData.basic_square_reward_upgrade += 1
 			GameData.update_stats()
 			update_ui.emit()
+			if GameData.basic_square_reward_upgrade >= 10:
+				$CenterContainer/GridContainer/BasicSquareRewardOneControl/BasicSquareRewardOne.disabled = true
 
 func _on_basic_square_reward_one_mouse_entered() -> void:
 	$CenterContainer/GridContainer/BasicSquareRewardOneControl/BasicSquareRewardOne/Label.visible = true
@@ -115,9 +121,30 @@ func _on_shot_count_one_button_down() -> void:
 			GameData.update_stats()
 			PlayerData.update_player_stats()
 			update_ui.emit()
+			if GameData.shot_count_upgrade_one >= 1:
+				$CenterContainer/GridContainer/ShotCountOneControl/ShotCountOne.disabled = true
 
 func _on_shot_count_one_mouse_entered() -> void:
 	$CenterContainer/GridContainer/ShotCountOneControl/ShotCountOne/Label.visible = true
 
 func _on_shot_count_one_mouse_exited() -> void:
 	$CenterContainer/GridContainer/ShotCountOneControl/ShotCountOne/Label.visible = false
+
+# player speed upgrade one signals
+func _on_player_speed_one_button_button_down() -> void:
+	if GameData.player_speed_upgrad_one < 5:
+		var cost = 10 * (GameData.player_speed_upgrade_one + 1)
+		if GameData.currency >= cost:
+			GameData.currency -= cost
+			GameData.player_speed_upgrade_one += 1
+			GameData.update_stats()
+			PlayerData.update_player_stats()
+			update_ui.emit()
+			if GameData.player_speed_upgrade_one >= 5:
+				$CenterContainer/GridContainer/PlayerSpeedOne/PlayerSpeedOneButton.disabled = true
+
+func _on_player_speed_one_button_mouse_entered() -> void:
+	pass # Replace with function body.
+
+func _on_player_speed_one_button_mouse_exited() -> void:
+	pass # Replace with function body.

@@ -24,5 +24,5 @@ func update_player_stats() -> void:
 	basic_shot_damage = basic_shot_base_damage
 	basic_shot_piercing = basic_shot_base_piercing
 	basic_shot_count = basic_shot_base_count + GameData.shot_count_upgrade_one
-	player_speed = player_base_speed
+	player_speed = player_base_speed + (GameData.player_speed_upgrade_one * 20)
 	player_health = player_base_health
