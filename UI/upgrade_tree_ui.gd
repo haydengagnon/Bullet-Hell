@@ -26,10 +26,8 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
 			set_zoom_level(zoom_level + (zoom_factor * 0.5))
-			print("I think this works?")
 		if event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 			set_zoom_level(zoom_level - (zoom_factor * 0.5))
-			print("This also works?")
 	if camera.global_position.x < (get_viewport().get_visible_rect().size.x / 2) / camera.zoom.x:
 		camera.global_position.x = (get_viewport().get_visible_rect().size.x / 2) / camera.zoom.x
 	if camera.global_position.x > get_viewport().get_visible_rect().size.x - ((get_viewport().get_visible_rect().size.x / 2) / camera.zoom.x):
