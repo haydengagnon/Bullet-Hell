@@ -69,6 +69,7 @@ func _on_shot_speed_one_button_down() -> void:
 				$CenterContainer/GridContainer/ShotSpeedOneControl/ShotSpeedOne.disabled = true
 
 func _on_shot_speed_one_mouse_entered() -> void:
+	$CenterContainer/GridContainer/ShotSpeedOneControl/ShotSpeedOne/Label.text = "Shot Speed +35\n Cost: %d" % (4 * (GameData.shot_speed_upgrade_one +1))
 	$CenterContainer/GridContainer/ShotSpeedOneControl/ShotSpeedOne/Label.visible = true
 	
 func _on_shot_speed_one_mouse_exited() -> void:
@@ -83,11 +84,15 @@ func _on_basic_square_spawn_one_button_down() -> void:
 			GameData.basic_square_spawn_upgrade += 1
 			GameData.update_stats()
 			PlayerData.update_player_stats()
+			$CenterContainer/GridContainer/BasicSquareSpawnOneControl/BasicSquareSpawnOne/Label.text = "Square Spawn +2\n Cost: %d" % (3 * (GameData.basic_square_spawn_upgrade + 1))
 			update_ui.emit()
 			if GameData.basic_square_spawn_upgrade >= 10:
 				$CenterContainer/GridContainer/BasicSquareSpawnOneControl/BasicSquareSpawnOne.disabled = true
+			if GameData.basic_square_spawn_upgrade >= 1:
+				$CenterContainer/GridContainer/BasicSquareRewardOneControl/BasicSquareRewardOne.visible = true
 
 func _on_basic_square_spawn_one_mouse_entered() -> void:
+	$CenterContainer/GridContainer/BasicSquareSpawnOneControl/BasicSquareSpawnOne/Label.text = "Square Spawn +2\n Cost: %d" % (3 * (GameData.basic_square_spawn_upgrade + 1))
 	$CenterContainer/GridContainer/BasicSquareSpawnOneControl/BasicSquareSpawnOne/Label.visible = true
 
 func _on_basic_square_spawn_one_mouse_exited() -> void:
@@ -96,7 +101,7 @@ func _on_basic_square_spawn_one_mouse_exited() -> void:
 # Basic square reward button one signals
 func _on_basic_square_reward_one_button_down() -> void:
 	if GameData.basic_square_reward_upgrade < 10:
-		var cost = 10 * (GameData.basic_square_reward_upgrade + 1)
+		var cost = 5 + int(pow(GameData.basic_square_reward_upgrade, 2))
 		if GameData.currency >= cost:
 			GameData.currency -= cost
 			GameData.basic_square_reward_upgrade += 1
@@ -144,7 +149,7 @@ func _on_player_speed_one_button_button_down() -> void:
 				$CenterContainer/GridContainer/PlayerSpeedOne/PlayerSpeedOneButton.disabled = true
 
 func _on_player_speed_one_button_mouse_entered() -> void:
-	pass # Replace with function body.
+	$CenterContainer/GridContainer/BasicSquareRewardOneControl/BasicSquareRewardOne/Label.visible = true
 
 func _on_player_speed_one_button_mouse_exited() -> void:
-	pass # Replace with function body.
+	$CenterContainer/GridContainer/BasicSquareRewardOneControl/BasicSquareRewardOne/Label.visible = false

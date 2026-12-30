@@ -67,6 +67,10 @@ corner_radius_top_left = 2
 corner_radius_top_right = 2
 corner_radius_bottom_right = 2
 corner_radius_bottom_left = 2
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
 
 [sub_resource type="Theme" id="Theme_ki0kh"]
 Button/styles/disabled = SubResource("StyleBoxFlat_ec5hj")
@@ -244,6 +248,7 @@ custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 
 [node name="BasicSquareRewardOne" type="Button" parent="CenterContainer/GridContainer/BasicSquareRewardOneControl" unique_id=9184052]
+visible = false
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 0
 offset_right = 32.0
@@ -287,6 +292,7 @@ custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 
 [node name="PlayerSpeedOneButton" type="Button" parent="CenterContainer/GridContainer/PlayerSpeedOne" unique_id=210349779]
+visible = false
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 0
 offset_right = 32.0
@@ -326,13 +332,21 @@ theme = ExtResource("1_0mdr1")
 [node name="Label" type="Label" parent="CenterContainer/GridContainer/BasicSquareSpawnOneControl/BasicSquareSpawnOne" unique_id=603350348]
 visible = false
 z_index = 1
-layout_mode = 0
-offset_left = -44.0
-offset_top = -20.0
-offset_right = 76.0
-offset_bottom = -1.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -1.09375
+anchor_top = -1.328125
+anchor_right = 2.09375
+anchor_bottom = -0.125
+offset_left = 49.5
+offset_top = 19.5
+offset_right = -49.5
+grow_horizontal = 2
+grow_vertical = 0
 theme = ExtResource("1_0mdr1")
-text = "Basic Square Spawn"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="Panel" type="Panel" parent="CenterContainer/GridContainer/BasicSquareSpawnOneControl/BasicSquareSpawnOne" unique_id=1038224153]
 custom_minimum_size = Vector2(32, 32)
@@ -347,6 +361,7 @@ custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 
 [node name="ShotSpeedOne" type="Button" parent="CenterContainer/GridContainer/ShotSpeedOneControl" unique_id=276254098]
+visible = false
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 0
 offset_right = 32.0
@@ -388,6 +403,7 @@ custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 
 [node name="ShotCountOne" type="Button" parent="CenterContainer/GridContainer/ShotCountOneControl" unique_id=1405579628]
+visible = false
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 0
 offset_right = 32.0
