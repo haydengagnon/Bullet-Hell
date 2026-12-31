@@ -22,6 +22,7 @@ var basic_square_reward_upgrade: int
 var shot_speed_upgrade_one: int
 var shot_count_upgrade_one: int
 var player_speed_upgrade_one: int
+var fire_rate_upgrade_one: int
 
 func _init() -> void:
 	currency = 0
@@ -30,6 +31,7 @@ func _init() -> void:
 	shot_speed_upgrade_one = 0
 	shot_count_upgrade_one = 0
 	player_speed_upgrade_one = 0
+	fire_rate_upgrade_one = 0
 
 # Functions
 func update_stats() -> void:
