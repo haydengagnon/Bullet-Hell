@@ -258,13 +258,21 @@ theme = ExtResource("1_0mdr1")
 [node name="Label" type="Label" parent="CenterContainer/GridContainer/BasicSquareRewardOneControl/BasicSquareRewardOne" unique_id=856316936]
 visible = false
 z_index = 1
-layout_mode = 0
-offset_left = -42.0
-offset_top = -20.0
-offset_right = 74.0
-offset_bottom = -1.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -1.3125
+anchor_top = -1.328125
+anchor_right = 2.3125
+anchor_bottom = -0.125
+offset_left = 56.5
+offset_top = 19.5
+offset_right = -56.5
+grow_horizontal = 2
+grow_vertical = 0
 theme = ExtResource("1_0mdr1")
-text = "Red Square Reward"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="Panel" type="Panel" parent="CenterContainer/GridContainer/BasicSquareRewardOneControl/BasicSquareRewardOne" unique_id=1509656875]
 custom_minimum_size = Vector2(32, 32)

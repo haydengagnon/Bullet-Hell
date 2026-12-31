@@ -90,6 +90,8 @@ func _on_basic_square_spawn_one_button_down() -> void:
 				$CenterContainer/GridContainer/BasicSquareSpawnOneControl/BasicSquareSpawnOne.disabled = true
 			if GameData.basic_square_spawn_upgrade >= 1:
 				$CenterContainer/GridContainer/BasicSquareRewardOneControl/BasicSquareRewardOne.visible = true
+			if GameData.basic_square_spawn_upgrade >= 2:
+				$CenterContainer/GridContainer/PlayerSpeedOne/PlayerSpeedOneButton.visible = true
 
 func _on_basic_square_spawn_one_mouse_entered() -> void:
 	$CenterContainer/GridContainer/BasicSquareSpawnOneControl/BasicSquareSpawnOne/Label.text = "Square Spawn +2\n Cost: %d" % (3 * (GameData.basic_square_spawn_upgrade + 1))
@@ -101,16 +103,18 @@ func _on_basic_square_spawn_one_mouse_exited() -> void:
 # Basic square reward button one signals
 func _on_basic_square_reward_one_button_down() -> void:
 	if GameData.basic_square_reward_upgrade < 10:
-		var cost = 5 + int(pow(GameData.basic_square_reward_upgrade, 2))
+		var cost = 4 + int(pow(GameData.basic_square_reward_upgrade + 1, 2))
 		if GameData.currency >= cost:
 			GameData.currency -= cost
 			GameData.basic_square_reward_upgrade += 1
 			GameData.update_stats()
+			$CenterContainer/GridContainer/BasicSquareRewardOneControl/BasicSquareRewardOne/Label.text = "Square Reward +1\n Cost: %d" % (4 + int(pow(GameData.basic_square_reward_upgrade + 1, 2)))
 			update_ui.emit()
 			if GameData.basic_square_reward_upgrade >= 10:
 				$CenterContainer/GridContainer/BasicSquareRewardOneControl/BasicSquareRewardOne.disabled = true
 
 func _on_basic_square_reward_one_mouse_entered() -> void:
+	$CenterContainer/GridContainer/BasicSquareRewardOneControl/BasicSquareRewardOne/Label.text = "Square Reward +1\n Cost: %d" % (4 + int(pow(GameData.basic_square_reward_upgrade + 1, 2)))
 	$CenterContainer/GridContainer/BasicSquareRewardOneControl/BasicSquareRewardOne/Label.visible = true
 
 func _on_basic_square_reward_one_mouse_exited() -> void:
