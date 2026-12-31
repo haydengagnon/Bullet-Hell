@@ -11,6 +11,13 @@ region = Rect2(16, 16, 16, 16)
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ki0kh"]
 texture = SubResource("AtlasTexture_615wv")
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_b4euc"]
+atlas = ExtResource("1_nynrc")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_184kd"]
+texture = SubResource("AtlasTexture_b4euc")
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ec5hj"]
 content_margin_left = 5.0
 content_margin_right = 5.0
@@ -248,7 +255,6 @@ custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 
 [node name="BasicSquareRewardOne" type="Button" parent="CenterContainer/GridContainer/BasicSquareRewardOneControl" unique_id=9184052]
-visible = false
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 0
 offset_right = 32.0
@@ -283,9 +289,42 @@ offset_bottom = 40.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_ki0kh")
 
-[node name="Control9" type="Control" parent="CenterContainer/GridContainer" unique_id=290946054]
+[node name="FireRateOne" type="Control" parent="CenterContainer/GridContainer" unique_id=290946054]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
+
+[node name="FireRateOneButton" type="Button" parent="CenterContainer/GridContainer/FireRateOne" unique_id=1191160366]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+theme = ExtResource("1_0mdr1")
+
+[node name="Label" type="Label" parent="CenterContainer/GridContainer/FireRateOne/FireRateOneButton" unique_id=152674599]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.59375
+anchor_top = -1.34375
+anchor_right = 1.59375
+anchor_bottom = -0.140625
+offset_left = 33.5
+offset_top = 19.5
+offset_right = -33.5
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("1_0mdr1")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="CenterContainer/GridContainer/FireRateOne/FireRateOneButton" unique_id=417597673]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_184kd")
 
 [node name="Control10" type="Control" parent="CenterContainer/GridContainer" unique_id=532524076]
 custom_minimum_size = Vector2(32, 32)
@@ -300,7 +339,6 @@ custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 
 [node name="PlayerSpeedOneButton" type="Button" parent="CenterContainer/GridContainer/PlayerSpeedOne" unique_id=210349779]
-visible = false
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 0
 offset_right = 32.0
@@ -369,7 +407,6 @@ custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 
 [node name="ShotSpeedOne" type="Button" parent="CenterContainer/GridContainer/ShotSpeedOneControl" unique_id=276254098]
-visible = false
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 0
 offset_right = 32.0
@@ -411,7 +448,6 @@ custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 
 [node name="ShotCountOne" type="Button" parent="CenterContainer/GridContainer/ShotCountOneControl" unique_id=1405579628]
-visible = false
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 0
 offset_right = 32.0
@@ -450,6 +486,9 @@ layout_mode = 2
 [connection signal="button_down" from="CenterContainer/GridContainer/BasicSquareRewardOneControl/BasicSquareRewardOne" to="." method="_on_basic_square_reward_one_button_down"]
 [connection signal="mouse_entered" from="CenterContainer/GridContainer/BasicSquareRewardOneControl/BasicSquareRewardOne" to="." method="_on_basic_square_reward_one_mouse_entered"]
 [connection signal="mouse_exited" from="CenterContainer/GridContainer/BasicSquareRewardOneControl/BasicSquareRewardOne" to="." method="_on_basic_square_reward_one_mouse_exited"]
+[connection signal="button_down" from="CenterContainer/GridContainer/FireRateOne/FireRateOneButton" to="." method="_on_fire_rate_one_button_button_down"]
+[connection signal="mouse_entered" from="CenterContainer/GridContainer/FireRateOne/FireRateOneButton" to="." method="_on_fire_rate_one_button_mouse_entered"]
+[connection signal="mouse_exited" from="CenterContainer/GridContainer/FireRateOne/FireRateOneButton" to="." method="_on_fire_rate_one_button_mouse_exited"]
 [connection signal="button_down" from="CenterContainer/GridContainer/PlayerSpeedOne/PlayerSpeedOneButton" to="." method="_on_player_speed_one_button_button_down"]
 [connection signal="mouse_entered" from="CenterContainer/GridContainer/PlayerSpeedOne/PlayerSpeedOneButton" to="." method="_on_player_speed_one_button_mouse_entered"]
 [connection signal="mouse_exited" from="CenterContainer/GridContainer/PlayerSpeedOne/PlayerSpeedOneButton" to="." method="_on_player_speed_one_button_mouse_exited"]

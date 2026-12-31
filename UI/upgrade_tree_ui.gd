@@ -141,7 +141,7 @@ func _on_shot_count_one_mouse_exited() -> void:
 
 # player speed upgrade one signals
 func _on_player_speed_one_button_button_down() -> void:
-	if GameData.player_speed_upgrad_one < 5:
+	if GameData.player_speed_upgrade_one < 5:
 		var cost = 10 * (GameData.player_speed_upgrade_one + 1)
 		if GameData.currency >= cost:
 			GameData.currency -= cost
@@ -157,3 +157,22 @@ func _on_player_speed_one_button_mouse_entered() -> void:
 
 func _on_player_speed_one_button_mouse_exited() -> void:
 	$CenterContainer/GridContainer/BasicSquareRewardOneControl/BasicSquareRewardOne/Label.visible = false
+
+# Fire rate upgrade one signals
+func _on_fire_rate_one_button_button_down() -> void:
+	if GameData.fire_rate_upgrade_one < 5:
+		var cost = 10 * (GameData.fire_rate_upgrade_one + 1)
+		if GameData.currency >= cost:
+			GameData.currency -= cost
+			GameData.fire_rate_upgrade_one += 1
+			GameData.update_stats()
+			PlayerData.update_player_stats()
+			update_ui.emit()
+			if GameData.fire_rate_upgrade_one >= 5:
+				$CenterContainer/GridContainer/FireRateOne/FireRateOneButton.disabled = true
+
+func _on_fire_rate_one_button_mouse_entered() -> void:
+	$CenterContainer/GridContainer/FireRateOne/FireRateOneButton/Label.visible = true
+
+func _on_fire_rate_one_button_mouse_exited() -> void:
+	$CenterContainer/GridContainer/FireRateOne/FireRateOneButton/Label.visible = false

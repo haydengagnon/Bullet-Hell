@@ -77,6 +77,7 @@ func open_upgrade_tree() -> void:
 	upgrade_ui.play_again.connect(play_again_button_selected)
 	upgrade_ui.exit_to_menu.connect(exit_to_menu_from_upgrade_tree)
 	upgrade_ui.update_ui.connect(info_ui.update_currency)
+	upgrade_ui.update_ui.connect(player.update_player_character_stats)
 	add_child(upgrade_ui)
 
 func exit_to_menu_from_upgrade_tree() -> void:
